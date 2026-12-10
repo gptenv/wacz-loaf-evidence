@@ -1,0 +1,22 @@
+{
+  "name": "wacz-loaf-evidence",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@x402/core": "2.30.0",
+    "@x402/evm": "2.30.0",
+    "@x402/hono": "2.30.0",
+    "gifenc": "^1.0.3",
+    "gifuct-js": "^2.1.2",
+    "hono": "4.13.23"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2"
+  }
+}
