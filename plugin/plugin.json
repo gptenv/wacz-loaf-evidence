@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wacz-loaf-evidence",
-  "version": "1.0.0",
-  "description": "Review WARC captures locally and package selected provenance manifests as LoaF with optional PNGSpeak or gptgif carriers.",
+  "version": "1.0.1",
+  "description": "Review WARC captures locally and package selected provenance manifests as LoaF with optional PNGSpeak or gptgif carriers. A free preview is available; expanded evidence dossiers are available for US$0.10 USDC on Base via x402.",
   "author": {"name": "Jeremy Carter"},
   "license": "MIT",
   "extensions": {"com.openai": {"interface": {

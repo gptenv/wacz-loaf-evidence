@@ -50,3 +50,14 @@ export async function validateWarcSelection(selection) {
   const raw = new TextEncoder().encode(JSON.stringify(selection)); if (raw.length > 256000) throw new Error('Selection manifest exceeds 256 KB.');
   return { schema: 'wacz-loaf-evidence-report-v1', verified: true, selectionSha256: await digest(raw), source: selection.source, selectedCount: selection.selected.length, captionCandidates: selection.selected.filter(r => /vtt|srt|subtitle|transcript/i.test(`${r.mimeType || ''} ${r.url || ''}`)).map(r => r.index), revisionGroups: selection.revisionGroups || [], limitations: ['This validates report metadata only. It cannot inspect the original WARC/WACZ bytes.', 'A SHA-256 value proves identity only when independently recomputed from the source record.', 'This is not legal advice or a certification of authenticity.'] };
 }
+export function compareWarcSelections(before,after){
+  for(const x of [before,after])if(!x||x.schema!=='wacz-loaf-evidence-selection-v1'||!Array.isArray(x.selected)||x.selected.length>100)throw new Error('Both inputs must be valid WARC selection manifests with at most 100 records.');
+  const key=r=>`${r.url||''}\n${r.date||''}\n${r.sha256}`;const a=new Map(before.selected.map(r=>[key(r),r])),b=new Map(after.selected.map(r=>[key(r),r]));
+  const added=[...b].filter(([k])=>!a.has(k)).map(([,v])=>v),removed=[...a].filter(([k])=>!b.has(k)).map(([,v])=>v),unchanged=[...a].filter(([k])=>b.has(k)).map(([,v])=>v);
+  const changedUrls=new Map();for(const r of [...added,...removed]){const xs=changedUrls.get(r.url||'')||[];xs.push(r);changedUrls.set(r.url||'',xs);}
+  return{schema:'wacz-loaf-evidence-dossier-v1',before:{filename:before.source?.filename,sha256:before.source?.sha256,bytes:before.source?.bytes},after:{filename:after.source?.filename,sha256:after.source?.sha256,bytes:after.source?.bytes},counts:{added:added.length,removed:removed.length,unchanged:unchanged.length},added,removed,unchanged,changedUrls:[...changedUrls].map(([url,records])=>({url,records})),limitations:['A hash match means identity only if the digest was independently computed from the source record.','This report does not certify the authenticity, completeness, or legal admissibility of either capture.']};
+}
+export function previewWarcComparison(before,after){
+  for(const x of [before,after])if(!x||x.schema!=='wacz-loaf-evidence-selection-v1'||!Array.isArray(x.selected)||x.selected.length>10)throw new Error('Free preview supports up to 10 selected records per capture; use the paid dossier for up to 100.');
+  const full=compareWarcSelections(before,after);return{schema:'wacz-loaf-evidence-preview-v1',before:full.before,after:full.after,counts:full.counts,changedUrls:full.changedUrls.map(x=>x.url),limits:{maxRecordsPerCapture:10,fullRecordDetails:'Paid dossier supports up to 100 records per capture.'}};
+}

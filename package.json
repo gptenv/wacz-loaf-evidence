@@ -1,11 +1,11 @@
 {
   "name": "wacz-loaf-evidence",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": false,
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "node --test",
+    "test": "npm run build && node --test",
     "build": "node build.mjs"
   },
   "dependencies": {

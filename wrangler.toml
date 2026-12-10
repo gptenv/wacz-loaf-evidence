@@ -3,3 +3,7 @@ main = "dist/index.mjs"
 compatibility_date = "2026-12-09"
 workers_dev = true
 observability.enabled = true
+
+[[kv_namespaces]]
+binding = "REPORTS"
+id = "99ab445e538b439d8c34b75429b81915"
