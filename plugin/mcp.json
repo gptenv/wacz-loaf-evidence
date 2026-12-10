@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "wacz-loaf-evidence": {
+      "type": "streamable-http",
+      "url": "https://wacz-loaf-evidence.defcronyke.workers.dev/mcp",
+      "extensions": {"com.openai": {"auth": {"type": "none"}}}
+    }
+  }
+}

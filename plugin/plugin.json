@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wacz-loaf-evidence",
+  "version": "1.0.0",
+  "description": "Review WARC captures locally and package selected provenance manifests as LoaF with optional PNGSpeak or gptgif carriers.",
+  "author": {"name": "Jeremy Carter"},
+  "license": "MIT",
+  "extensions": {"com.openai": {"interface": {
+    "displayName": "WARC LoaF Evidence Workbench",
+    "shortDescription": "Local web archive evidence review",
+    "longDescription": "Inventory uncompressed WARC captures in the browser, preserve repeated URL revisions, select records, and package a checksum manifest as LoaF with optional PNGSpeak or gptgif carriers. The Worker validates JSON selections and never receives WARC/WACZ files.",
+    "developerName": "Jeremy Carter",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Review this web archive capture and help me package evidence."
+  }}}
+}
